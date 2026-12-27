@@ -1,0 +1,25 @@
+class Solution {
+    public boolean canConstruct(String s, int k) {
+        int n = s.length();
+
+        if (k > n) {
+            return false;
+        }
+
+        int[] freq = new int[26];
+
+        for (char c : s.toCharArray()) {
+            freq[c - 'a']++;
+        }
+
+        int odd = 0;
+
+        for (int count : freq) {
+            if (count % 2 != 0) {
+                odd++;
+            }
+        }
+
+        return odd <= k;
+    }
+}
